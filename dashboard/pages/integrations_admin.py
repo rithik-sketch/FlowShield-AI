@@ -29,7 +29,12 @@ render_page_header(
 
 with st.grid(4, gap="medium"):
     st.metric("GitHub Actions", "Configured" if settings.has_github_config else "Webhook / Demo Ready", border=True, height="stretch")
-    st.metric("Slack Alerting", "Configured" if settings.has_slack_config else "Standby", border=True, height="stretch")
+    st.metric(
+        "Slack Alerting",
+        "Configured" if settings.has_slack_config else ("Demo Ready" if settings.demo_mode else "Standby"),
+        border=True,
+        height="stretch",
+    )
     st.metric("Prometheus /metrics", "Enabled" if settings.prometheus_enabled else "Disabled", border=True, height="stretch")
     st.metric("Registered Users", len(db.list_users()), border=True, height="stretch")
 
@@ -47,8 +52,7 @@ tab_gh, tab_slack, tab_sponsors, tab_prom, tab_sec = st.tabs(
 # --- TAB 1: GitHub Actions ---
 with tab_gh:
     st.subheader("GitHub Actions workflow monitor", icon=":material/code:", anchor=False)
-    import os
-    gh_demo = os.getenv("GITHUB_DEMO_MODE", "").strip().lower() == "true"
+    gh_demo = settings.demo_mode
     st.markdown(
         f"**Repository:** `{settings.github_repo or ('flowshield-ai/demo-repo (Demo)' if gh_demo else 'Not configured')}` &nbsp;|&nbsp; "
         f"**Token:** `{'DEMO MODE' if (gh_demo and not settings.github_token) else mask_secret(settings.github_token)}` &nbsp;|&nbsp; "
@@ -115,8 +119,7 @@ with tab_gh:
 if tab_slack.open:
     with tab_slack:
         st.subheader("Slack real-time notifications", icon=":material/forum:", anchor=False)
-        import os
-        slack_demo = os.getenv("SLACK_DEMO_MODE", "").strip().lower() == "true"
+        slack_demo = settings.demo_mode
         st.markdown(
             f"**Channel:** `{settings.slack_channel}` &nbsp;|&nbsp; "
             f"**Webhook URL:** `{'DEMO MODE' if (slack_demo and not settings.slack_webhook_url) else mask_secret(settings.slack_webhook_url)}` &nbsp;|&nbsp; "

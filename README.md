@@ -62,11 +62,12 @@ Open **http://localhost:8501** (or the port shown in your terminal) and sign in 
 In the deployed app, open **Manage app → Settings → Secrets** and add:
 
 ```toml
+FLOWSHIELD_DEMO_MODE = true
 FLOWSHIELD_ADMIN_PASSWORD = "Admin@FlowShield1!"
 GEMINI_API_KEY = "your Gemini API key"
 ```
 
-Save the secrets and reboot the app. Streamlit secrets are used for both the demo login and Gemini; never commit the real API key to GitHub.
+Save the secrets and reboot the app. Demo mode preconfigures simulated GitHub, Slack, Olostep, n8n, and Bitsbee actions without external credentials. Streamlit secrets are used for the demo login and Gemini; never commit real API keys to GitHub.
 
 ---
 

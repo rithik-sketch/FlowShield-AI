@@ -32,9 +32,8 @@ class SlackNotifier:
     def send_message(self, *, title: str, text: str, severity: str = "INFO", blocks: list[dict[str, Any]] | None = None) -> SlackDeliveryResult:
         """Send a Slack notification via webhook URL or Bot Token without leaking credentials."""
         settings = get_settings()
-        import os
         if not settings.has_slack_config:
-            if os.getenv("SLACK_DEMO_MODE", "").strip().lower() == "true":
+            if settings.demo_mode:
                 if self.db:
                     self.db.upsert_integration(
                         name="slack_notifications",

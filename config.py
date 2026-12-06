@@ -90,7 +90,7 @@ def get_logger(name: str) -> logging.Logger:
 
 
 def _env_bool(name: str, default: bool) -> bool:
-    raw = os.getenv(name)
+    raw = get_config_value(name)
     if raw is None:
         return default
     return raw.strip().lower() in ("1", "true", "yes", "on")
@@ -115,6 +115,7 @@ class Settings:
     circuit_breaker_threshold: int = int(os.getenv("FLOWSHIELD_CB_THRESHOLD", "3"))
     circuit_breaker_reset_seconds: float = float(os.getenv("FLOWSHIELD_CB_RESET_SECONDS", "30.0"))
     auto_recover_enabled: bool = _env_bool("FLOWSHIELD_AUTO_RECOVER", True)
+    demo_mode: bool = _env_bool("FLOWSHIELD_DEMO_MODE", True)
     approval_ttl_seconds: int = int(os.getenv("FLOWSHIELD_APPROVAL_TTL_SECONDS", "3600"))
     high_value_threshold: float = float(os.getenv("FLOWSHIELD_HIGH_VALUE_THRESHOLD", "5000.0"))
     high_value_threshold_currency: str = os.getenv("FLOWSHIELD_CURRENCY", "USD").strip().upper()
@@ -188,6 +189,7 @@ def get_settings() -> Settings:
         circuit_breaker_threshold=int(os.getenv("FLOWSHIELD_CB_THRESHOLD", "3")),
         circuit_breaker_reset_seconds=float(os.getenv("FLOWSHIELD_CB_RESET_SECONDS", "30.0")),
         auto_recover_enabled=_env_bool("FLOWSHIELD_AUTO_RECOVER", True),
+        demo_mode=_env_bool("FLOWSHIELD_DEMO_MODE", True),
         approval_ttl_seconds=int(os.getenv("FLOWSHIELD_APPROVAL_TTL_SECONDS", "3600")),
         high_value_threshold=float(os.getenv("FLOWSHIELD_HIGH_VALUE_THRESHOLD", "5000.0")),
         high_value_threshold_currency=os.getenv("FLOWSHIELD_CURRENCY", "USD").strip().upper(),

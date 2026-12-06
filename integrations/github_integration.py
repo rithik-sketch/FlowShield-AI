@@ -59,11 +59,10 @@ class GitHubActionsMonitor:
     ) -> list[dict[str, Any]]:
         """Retrieve recent GitHub Actions workflow runs from GitHub REST API."""
         settings = get_settings()
-        import os
         target_repo = (repo or settings.github_repo).strip()
         auth_token = (token or settings.github_token).strip()
         if not target_repo or not auth_token:
-            if os.getenv("GITHUB_DEMO_MODE", "").strip().lower() == "true":
+            if settings.demo_mode:
                 self.db.upsert_integration(
                     name="github_actions",
                     provider="github",

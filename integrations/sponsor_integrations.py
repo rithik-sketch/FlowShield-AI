@@ -67,7 +67,7 @@ class OlostepClient:
         return {
             "provider": "olostep",
             "configured": configured,
-            "status": "READY" if configured else "NOT_CONFIGURED",
+            "status": "READY" if configured else ("DEMO_READY" if get_settings().demo_mode else "NOT_CONFIGURED"),
             "endpoint": OLOSTEP_SCRAPE_ENDPOINT,
             "api_key_masked": mask_secret(self._resolve_key()),
         }
@@ -94,6 +94,22 @@ class OlostepClient:
 
         key = self._resolve_key()
         if not self.is_configured:
+            if get_settings().demo_mode:
+                self._record_status(enabled=True, status="DEMO_READY", synced=True)
+                return {
+                    "ok": True,
+                    "status": "DEMO_READY",
+                    "provider": "olostep",
+                    "url": target_url,
+                    "scrape_id": "demo-scrape-001",
+                    "markdown_content": (
+                        f"# FlowShield Demo Context\n\n"
+                        f"Simulated runbook enrichment for [{target_url}]({target_url}).\n\n"
+                        "Demo finding: upstream dependency latency is elevated; bounded retry and "
+                        "circuit-breaker protection are recommended."
+                    ),
+                    "error": None,
+                }
             self._record_status(enabled=False, status="NOT_CONFIGURED", last_error="OLOSTEP_API_KEY not configured")
             return {
                 "ok": False,
@@ -215,7 +231,7 @@ class _BaseWebhookAutomationClient:
         return {
             "provider": self.provider_name,
             "configured": configured,
-            "status": "READY" if configured else "NOT_CONFIGURED",
+            "status": "READY" if configured else ("DEMO_READY" if get_settings().demo_mode else "NOT_CONFIGURED"),
             "webhook_masked": mask_secret(url),
             "api_key_masked": mask_secret(key),
         }
@@ -247,6 +263,17 @@ class _BaseWebhookAutomationClient:
         """Dispatch a structured FlowShield lifecycle event to the configured automation webhook."""
         url, key = self._resolve_credentials()
         if not self.is_configured:
+            if get_settings().demo_mode:
+                self._record_status(enabled=True, status="DEMO_READY", synced=True)
+                return {
+                    "ok": True,
+                    "status": "DEMO_READY",
+                    "provider": self.provider_name,
+                    "event_type": event_type,
+                    "http_status": 200,
+                    "error": None,
+                    "demo": True,
+                }
             self._record_status(
                 enabled=False,
                 status="NOT_CONFIGURED",

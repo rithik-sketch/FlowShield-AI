@@ -93,6 +93,7 @@ def test_github_api_sync_mocked(tmp_path, monkeypatch):
 
 
 def test_slack_integration_mock_and_unconfigured(tmp_path, monkeypatch):
+    monkeypatch.setenv("FLOWSHIELD_DEMO_MODE", "false")
     monkeypatch.delenv("SLACK_WEBHOOK_URL", raising=False)
     monkeypatch.delenv("SLACK_BOT_TOKEN", raising=False)
     db = DatabaseManager(str(tmp_path / "slack.db"))
@@ -222,6 +223,7 @@ def test_sqlite_backup_and_restore(tmp_path):
 
 def test_sponsor_integrations_unconfigured_and_mocked(tmp_path, monkeypatch):
     from config import redact_secrets
+    monkeypatch.setenv("FLOWSHIELD_DEMO_MODE", "false")
     from integrations.sponsor_integrations import BitsbeeHooksClient, N8nWebhookClient, OlostepClient
 
     for env_key in (
