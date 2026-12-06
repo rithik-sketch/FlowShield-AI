@@ -91,7 +91,7 @@ def get_logger(name: str) -> logging.Logger:
 
 def _env_bool(name: str, default: bool) -> bool:
     raw = get_config_value(name)
-    if raw is None:
+    if not raw:
         return default
     return raw.strip().lower() in ("1", "true", "yes", "on")
 
