@@ -513,7 +513,7 @@ def _compute_metrics(results: list[dict[str, Any]]) -> dict[str, Any]:
     gemini_runs = [r for r in expected_failures if r.get("analysis_source") == "GEMINI_API"]
     ai_root_cause_accuracy: str | float = (
         round(
-            sum(1 for r in gemini_runs if r["classification_match"]) / len(gemini_runs) * 100.0,
+            sum(1 for r in gemini_runs if r["root_cause_match"]) / len(gemini_runs) * 100.0,
             1,
         )
         if gemini_runs

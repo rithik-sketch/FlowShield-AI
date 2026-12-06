@@ -8,7 +8,7 @@ from pydantic import ValidationError
 from ai.analyzer import AIAnalyzer
 from ai.schemas import InvestigationResult, validate_evidence_grounding
 from database import DatabaseManager
-from engine.evaluation import run_evaluation_suite
+from engine.evaluation import _compute_metrics, run_evaluation_suite
 
 
 def test_pydantic_rejects_invalid_ai_output():
@@ -74,3 +74,23 @@ def test_evaluation_suite_42_scenarios(tmp_path):
     saved = db.get_latest_evaluation_run()
     assert saved is not None
     assert saved["total_scenarios"] == 42
+
+
+def test_ai_root_cause_accuracy_uses_root_cause_match():
+    result = {
+        "expected_failure": True,
+        "failure_detected": True,
+        "classification_match": True,
+        "root_cause_match": False,
+        "analysis_source": "GEMINI_API",
+        "evidence_grounded": True,
+        "expected_status": "RECOVERED",
+        "actual_status": "RECOVERED",
+        "strategy": "RETRY",
+        "retry_count": 1,
+        "recovery_time_ms": 1.0,
+        "has_duplicate_action": False,
+        "status_match": True,
+    }
+
+    assert _compute_metrics([result])["ai_root_cause_accuracy"] == 0.0
