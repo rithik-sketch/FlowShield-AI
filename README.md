@@ -57,6 +57,17 @@ python -m streamlit run app.py
 
 Open **http://localhost:8501** (or the port shown in your terminal) and sign in with `admin` / `Admin@FlowShield1!`.
 
+### Streamlit Community Cloud
+
+In the deployed app, open **Manage app → Settings → Secrets** and add:
+
+```toml
+FLOWSHIELD_ADMIN_PASSWORD = "Admin@FlowShield1!"
+GEMINI_API_KEY = "your Gemini API key"
+```
+
+Save the secrets and reboot the app. Streamlit secrets are used for both the demo login and Gemini; never commit the real API key to GitHub.
+
 ---
 
 ## Architecture & Stack

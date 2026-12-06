@@ -12,6 +12,21 @@ from dotenv import load_dotenv
 BASE_DIR = Path(__file__).resolve().parent
 load_dotenv(BASE_DIR / ".env")
 
+
+def get_config_value(name: str, default: str = "") -> str:
+    """Read a setting from the environment, falling back to Streamlit secrets."""
+    value = os.getenv(name)
+    if value is not None:
+        return value.strip()
+    try:
+        import streamlit as st
+
+        secret = st.secrets.get(name)
+    except (FileNotFoundError, KeyError):
+        secret = None
+    return str(secret).strip() if secret is not None else default
+
+
 _SENSITIVE_ENV_VARS = (
     "GEMINI_API_KEY",
     "GITHUB_TOKEN",
@@ -88,7 +103,7 @@ class Settings:
     db_path: str = os.getenv("FLOWSHIELD_DB_PATH", str(BASE_DIR / "data" / "flowshield.db"))
     database_url: str = os.getenv("DATABASE_URL", "").strip()
     backup_dir: str = os.getenv("FLOWSHIELD_BACKUP_DIR", str(BASE_DIR / "data" / "backups"))
-    gemini_api_key: str = os.getenv("GEMINI_API_KEY", "").strip()
+    gemini_api_key: str = get_config_value("GEMINI_API_KEY")
     gemini_model: str = os.getenv("GEMINI_MODEL", "gemini-2.5-flash").strip()
     gemini_timeout_seconds: float = float(os.getenv("GEMINI_TIMEOUT_SECONDS", "15.0"))
     gemini_max_retries: int = int(os.getenv("GEMINI_MAX_RETRIES", "1"))
@@ -105,21 +120,21 @@ class Settings:
     high_value_threshold_currency: str = os.getenv("FLOWSHIELD_CURRENCY", "USD").strip().upper()
     min_ai_confidence: float = 0.60
     # Security & API
-    api_key: str = os.getenv("FLOWSHIELD_API_KEY", "").strip()
+    api_key: str = get_config_value("FLOWSHIELD_API_KEY")
     # External integrations
-    github_token: str = os.getenv("GITHUB_TOKEN", "").strip()
-    github_repo: str = os.getenv("GITHUB_REPO", "").strip()
-    github_webhook_secret: str = os.getenv("GITHUB_WEBHOOK_SECRET", "").strip()
-    slack_webhook_url: str = os.getenv("SLACK_WEBHOOK_URL", "").strip()
-    slack_bot_token: str = os.getenv("SLACK_BOT_TOKEN", "").strip()
+    github_token: str = get_config_value("GITHUB_TOKEN")
+    github_repo: str = get_config_value("GITHUB_REPO")
+    github_webhook_secret: str = get_config_value("GITHUB_WEBHOOK_SECRET")
+    slack_webhook_url: str = get_config_value("SLACK_WEBHOOK_URL")
+    slack_bot_token: str = get_config_value("SLACK_BOT_TOKEN")
     slack_channel: str = os.getenv("SLACK_CHANNEL", "#flowshield-alerts").strip()
     prometheus_enabled: bool = _env_bool("FLOWSHIELD_PROMETHEUS_ENABLED", True)
     # Hackathon / Sponsor Integrations
-    olostep_api_key: str = os.getenv("OLOSTEP_API_KEY", "").strip()
-    n8n_webhook_url: str = os.getenv("N8N_WEBHOOK_URL", "").strip()
-    n8n_api_key: str = os.getenv("N8N_API_KEY", "").strip()
-    bitsbee_webhook_url: str = os.getenv("BITSBEE_WEBHOOK_URL", "").strip()
-    bitsbee_api_key: str = os.getenv("BITSBEE_API_KEY", "").strip()
+    olostep_api_key: str = get_config_value("OLOSTEP_API_KEY")
+    n8n_webhook_url: str = get_config_value("N8N_WEBHOOK_URL")
+    n8n_api_key: str = get_config_value("N8N_API_KEY")
+    bitsbee_webhook_url: str = get_config_value("BITSBEE_WEBHOOK_URL")
+    bitsbee_api_key: str = get_config_value("BITSBEE_API_KEY")
 
     @property
     def has_valid_gemini_key(self) -> bool:
@@ -161,7 +176,7 @@ def get_settings() -> Settings:
         db_path=os.getenv("FLOWSHIELD_DB_PATH", str(BASE_DIR / "data" / "flowshield.db")),
         database_url=os.getenv("DATABASE_URL", "").strip(),
         backup_dir=os.getenv("FLOWSHIELD_BACKUP_DIR", str(BASE_DIR / "data" / "backups")),
-        gemini_api_key=os.getenv("GEMINI_API_KEY", "").strip(),
+        gemini_api_key=get_config_value("GEMINI_API_KEY"),
         gemini_model=os.getenv("GEMINI_MODEL", "gemini-2.5-flash").strip(),
         gemini_timeout_seconds=float(os.getenv("GEMINI_TIMEOUT_SECONDS", "15.0")),
         gemini_max_retries=int(os.getenv("GEMINI_MAX_RETRIES", "1")),
@@ -176,19 +191,19 @@ def get_settings() -> Settings:
         approval_ttl_seconds=int(os.getenv("FLOWSHIELD_APPROVAL_TTL_SECONDS", "3600")),
         high_value_threshold=float(os.getenv("FLOWSHIELD_HIGH_VALUE_THRESHOLD", "5000.0")),
         high_value_threshold_currency=os.getenv("FLOWSHIELD_CURRENCY", "USD").strip().upper(),
-        api_key=os.getenv("FLOWSHIELD_API_KEY", "").strip(),
-        github_token=os.getenv("GITHUB_TOKEN", "").strip(),
-        github_repo=os.getenv("GITHUB_REPO", "").strip(),
-        github_webhook_secret=os.getenv("GITHUB_WEBHOOK_SECRET", "").strip(),
-        slack_webhook_url=os.getenv("SLACK_WEBHOOK_URL", "").strip(),
-        slack_bot_token=os.getenv("SLACK_BOT_TOKEN", "").strip(),
+        api_key=get_config_value("FLOWSHIELD_API_KEY"),
+        github_token=get_config_value("GITHUB_TOKEN"),
+        github_repo=get_config_value("GITHUB_REPO"),
+        github_webhook_secret=get_config_value("GITHUB_WEBHOOK_SECRET"),
+        slack_webhook_url=get_config_value("SLACK_WEBHOOK_URL"),
+        slack_bot_token=get_config_value("SLACK_BOT_TOKEN"),
         slack_channel=os.getenv("SLACK_CHANNEL", "#flowshield-alerts").strip(),
         prometheus_enabled=_env_bool("FLOWSHIELD_PROMETHEUS_ENABLED", True),
-        olostep_api_key=os.getenv("OLOSTEP_API_KEY", "").strip(),
-        n8n_webhook_url=os.getenv("N8N_WEBHOOK_URL", "").strip(),
-        n8n_api_key=os.getenv("N8N_API_KEY", "").strip(),
-        bitsbee_webhook_url=os.getenv("BITSBEE_WEBHOOK_URL", "").strip(),
-        bitsbee_api_key=os.getenv("BITSBEE_API_KEY", "").strip(),
+        olostep_api_key=get_config_value("OLOSTEP_API_KEY"),
+        n8n_webhook_url=get_config_value("N8N_WEBHOOK_URL"),
+        n8n_api_key=get_config_value("N8N_API_KEY"),
+        bitsbee_webhook_url=get_config_value("BITSBEE_WEBHOOK_URL"),
+        bitsbee_api_key=get_config_value("BITSBEE_API_KEY"),
     )
 
 

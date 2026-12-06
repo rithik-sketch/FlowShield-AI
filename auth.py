@@ -4,14 +4,13 @@ from __future__ import annotations
 
 import hashlib
 import hmac
-import os
 import secrets
 import time
 from collections import defaultdict
 from dataclasses import dataclass
 from datetime import datetime, timedelta, timezone
 
-from config import get_logger
+from config import get_config_value, get_logger
 from database import DatabaseManager
 
 logger = get_logger("flowshield.auth")
@@ -135,7 +134,7 @@ class AuthService:
             ("FLOWSHIELD_APPROVER_PASSWORD", "approver", "Approver"),
         )
         for env_key, username, role in env_mappings:
-            pwd = os.getenv(env_key, "").strip()
+            pwd = get_config_value(env_key)
             if pwd:
                 self.db.create_user(username=username, password_hash=hash_password(pwd), role=role)
                 logger.info("Bootstrapped user '%s' with role '%s' from environment", username, role)
