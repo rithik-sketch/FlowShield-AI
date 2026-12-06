@@ -1,0 +1,52 @@
+[
+  {
+    "order_id": "ORD-1001",
+    "customer_id": "CUST-1001",
+    "customer_email": "alice.johnson@acme-corp.com",
+    "shipping_address": "500 Tech Park Blvd, Austin, TX 78701",
+    "sku": "LAPTOP-PRO-15",
+    "quantity": 5,
+    "scenario": "healthy_order",
+    "description": "Normal enterprise order for 5 ProBook 15 laptops"
+  },
+  {
+    "order_id": "ORD-1002",
+    "customer_id": "CUST-1002",
+    "customer_email": "bob.martinez@northstar.io",
+    "shipping_address": "220 Harbor Way, Seattle, WA 98101",
+    "sku": "LAPTOP-PRO-15",
+    "quantity": 5,
+    "scenario": "temp_inventory_outage_recover",
+    "description": "Signature Demo: Inventory service transient outage recovers on retry"
+  },
+  {
+    "order_id": "ORD-1003",
+    "customer_id": "CUST-1003",
+    "customer_email": "",
+    "shipping_address": "88 Innovation Dr, Boston, MA 02110",
+    "sku": "MONITOR-4K-27",
+    "quantity": 2,
+    "scenario": "missing_customer_email",
+    "description": "Missing customer email requiring human input"
+  },
+  {
+    "order_id": "ORD-1004",
+    "customer_id": "CUST-1004",
+    "customer_email": "david.patel@nimbus.co",
+    "shipping_address": "14 Cloud Ave, San Jose, CA 95113",
+    "sku": "SERVER-RACK-G4",
+    "quantity": 10,
+    "scenario": "permanent_inventory_shortage",
+    "description": "Requested 10 rack servers when total stock is insufficient"
+  },
+  {
+    "order_id": "ORD-1005",
+    "customer_id": "CUST-1001",
+    "customer_email": "  ALICE.JOHNSON@ACME-CORP.COM  ",
+    "shipping_address": "500 Tech Park Blvd, Austin, TX 78701",
+    "sku": "dock-usbc-pro",
+    "quantity": 3,
+    "scenario": "safe_input_normalization",
+    "description": "Whitespace & lowercase SKU/email formatting fixed safely"
+  }
+]

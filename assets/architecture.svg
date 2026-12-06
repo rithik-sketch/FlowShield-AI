@@ -1,0 +1,106 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1100 520" width="1100" height="520">
+  <defs>
+    <linearGradient id="bg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#071124"/>
+      <stop offset="100%" stop-color="#0d1b36"/>
+    </linearGradient>
+    <linearGradient id="cardBlue" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#10254a"/>
+      <stop offset="100%" stop-color="#143263"/>
+    </linearGradient>
+    <linearGradient id="accentGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#38bdf8"/>
+      <stop offset="100%" stop-color="#06b6d4"/>
+    </linearGradient>
+    <marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#38bdf8"/>
+    </marker>
+    <marker id="arrowWarn" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#f59e0b"/>
+    </marker>
+  </defs>
+
+  <rect width="1100" height="520" rx="14" fill="url(#bg)"/>
+  <text x="40" y="45" font-family="Segoe UI, Arial, sans-serif" font-size="24" font-weight="700" fill="#f8fafc">FlowShield AI — Autonomous Self-Healing Architecture</text>
+  <text x="40" y="70" font-family="Segoe UI, Arial, sans-serif" font-size="13" fill="#38bdf8">Detect. Investigate. Recover. Verify. | Track B1: Replace a Department, Not a Task</text>
+  <rect x="40" y="84" width="1020" height="2" fill="url(#accentGrad)" opacity="0.5"/>
+
+  <!-- Row 1: Core Pipeline -->
+  <g font-family="Segoe UI, Arial, sans-serif">
+    <!-- 1. Workflow Engine -->
+    <rect x="40" y="115" width="185" height="120" rx="10" fill="url(#cardBlue)" stroke="#38bdf8" stroke-width="1.5"/>
+    <text x="132" y="142" text-anchor="middle" font-size="14" font-weight="700" fill="#e0f2fe">1. Workflow Engine</text>
+    <text x="132" y="164" text-anchor="middle" font-size="11" fill="#94a3b8">6-Step Order Pipeline</text>
+    <text x="132" y="182" text-anchor="middle" font-size="11" fill="#94a3b8">Step Logging &amp; Fault</text>
+    <text x="132" y="198" text-anchor="middle" font-size="11" fill="#94a3b8">Injection Simulation</text>
+    <text x="132" y="220" text-anchor="middle" font-size="10" fill="#22d3ee">engine/workflow.py</text>
+
+    <!-- 2. Failure Detector -->
+    <rect x="255" y="115" width="185" height="120" rx="10" fill="url(#cardBlue)" stroke="#38bdf8" stroke-width="1.5"/>
+    <text x="347" y="142" text-anchor="middle" font-size="14" font-weight="700" fill="#e0f2fe">2. Failure Detector</text>
+    <text x="347" y="164" text-anchor="middle" font-size="11" fill="#94a3b8">Deterministic Rules</text>
+    <text x="347" y="182" text-anchor="middle" font-size="11" fill="#94a3b8">7 Failure Categories</text>
+    <text x="347" y="198" text-anchor="middle" font-size="11" fill="#94a3b8">Error Fingerprinting</text>
+    <text x="347" y="220" text-anchor="middle" font-size="10" fill="#22d3ee">engine/failure_detector.py</text>
+
+    <!-- 3. AI Investigator -->
+    <rect x="470" y="115" width="185" height="120" rx="10" fill="url(#cardBlue)" stroke="#06b6d4" stroke-width="1.5"/>
+    <text x="562" y="142" text-anchor="middle" font-size="14" font-weight="700" fill="#e0f2fe">3. AI Investigator</text>
+    <text x="562" y="164" text-anchor="middle" font-size="11" fill="#94a3b8">Gemini API + Pydantic</text>
+    <text x="562" y="182" text-anchor="middle" font-size="11" fill="#94a3b8">Evidence Grounding</text>
+    <text x="562" y="198" text-anchor="middle" font-size="11" fill="#94a3b8">Deterministic Fallback</text>
+    <text x="562" y="220" text-anchor="middle" font-size="10" fill="#22d3ee">ai/analyzer.py</text>
+
+    <!-- 4. Recovery Engine -->
+    <rect x="685" y="115" width="185" height="120" rx="10" fill="url(#cardBlue)" stroke="#38bdf8" stroke-width="1.5"/>
+    <text x="777" y="142" text-anchor="middle" font-size="14" font-weight="700" fill="#e0f2fe">4. Recovery Engine</text>
+    <text x="777" y="164" text-anchor="middle" font-size="11" fill="#94a3b8">Safety Policy Validator</text>
+    <text x="777" y="182" text-anchor="middle" font-size="11" fill="#94a3b8">Retry | Correct | Fallback</text>
+    <text x="777" y="198" text-anchor="middle" font-size="11" fill="#94a3b8">Idempotency Keys</text>
+    <text x="777" y="220" text-anchor="middle" font-size="10" fill="#22d3ee">engine/recovery_engine.py</text>
+
+    <!-- 5. Recovery Verifier -->
+    <rect x="900" y="115" width="160" height="120" rx="10" fill="url(#cardBlue)" stroke="#10b981" stroke-width="1.5"/>
+    <text x="980" y="142" text-anchor="middle" font-size="14" font-weight="700" fill="#d1fae5">5. Verifier</text>
+    <text x="980" y="164" text-anchor="middle" font-size="11" fill="#94a3b8">Checks DB Business</text>
+    <text x="980" y="182" text-anchor="middle" font-size="11" fill="#94a3b8">Invariants &amp; State</text>
+    <text x="980" y="198" text-anchor="middle" font-size="11" fill="#94a3b8">Blocks False Recovery</text>
+    <text x="980" y="220" text-anchor="middle" font-size="10" fill="#34d399">engine/verifier.py</text>
+  </g>
+
+  <!-- Pipeline Arrows -->
+  <line x1="225" y1="175" x2="251" y2="175" stroke="#38bdf8" stroke-width="2" marker-end="url(#arrow)"/>
+  <line x1="440" y1="175" x2="466" y2="175" stroke="#38bdf8" stroke-width="2" marker-end="url(#arrow)"/>
+  <line x1="655" y1="175" x2="681" y2="175" stroke="#38bdf8" stroke-width="2" marker-end="url(#arrow)"/>
+  <line x1="870" y1="175" x2="896" y2="175" stroke="#38bdf8" stroke-width="2" marker-end="url(#arrow)"/>
+
+  <!-- Row 2: Human-in-the-Loop, Intelligence, Persistence -->
+  <g font-family="Segoe UI, Arial, sans-serif">
+    <rect x="40" y="280" width="320" height="105" rx="10" fill="#0f2140" stroke="#1e40af" stroke-width="1.5"/>
+    <text x="200" y="308" text-anchor="middle" font-size="14" font-weight="700" fill="#e0f2fe">SQLite Persistence &amp; Audit Ledger</text>
+    <text x="200" y="330" text-anchor="middle" font-size="11" fill="#94a3b8">Workflows, Steps, Failures, Investigations, Actions</text>
+    <text x="200" y="348" text-anchor="middle" font-size="11" fill="#94a3b8">Inventory, Reservations, Invoices, Orders, Audit Trail</text>
+    <text x="200" y="370" text-anchor="middle" font-size="10" fill="#38bdf8">database.py (ACID + Idempotency Constraints)</text>
+
+    <rect x="390" y="280" width="320" height="105" rx="10" fill="#0f2140" stroke="#f59e0b" stroke-width="1.5"/>
+    <text x="550" y="308" text-anchor="middle" font-size="14" font-weight="700" fill="#fef3c7">Human Escalation &amp; Approval Gate</text>
+    <text x="550" y="330" text-anchor="middle" font-size="11" fill="#94a3b8">Missing Info, Permanent Rules, High-Risk Actions</text>
+    <text x="550" y="348" text-anchor="middle" font-size="11" fill="#94a3b8">Operator Supplies Missing Data or Approves/Rejects</text>
+    <text x="550" y="370" text-anchor="middle" font-size="10" fill="#fbbf24">AWAITING_HUMAN -&gt; Approve / Reject -&gt; Resume</text>
+
+    <rect x="740" y="280" width="320" height="105" rx="10" fill="#0f2140" stroke="#06b6d4" stroke-width="1.5"/>
+    <text x="900" y="308" text-anchor="middle" font-size="14" font-weight="700" fill="#cffafe">Failure Intelligence &amp; Evaluation</text>
+    <text x="900" y="330" text-anchor="middle" font-size="11" fill="#94a3b8">Deterministic Error Signature Grouping</text>
+    <text x="900" y="348" text-anchor="middle" font-size="11" fill="#94a3b8">40-Scenario Synthetic Benchmark &amp; 9 KPIs</text>
+    <text x="900" y="370" text-anchor="middle" font-size="10" fill="#22d3ee">fingerprint.py + evaluation.py</text>
+  </g>
+
+  <!-- Escalation Arrows -->
+  <line x1="777" y1="235" x2="620" y2="276" stroke="#f59e0b" stroke-width="1.8" stroke-dasharray="5,4" marker-end="url(#arrowWarn)"/>
+  <line x1="980" y1="235" x2="680" y2="276" stroke="#f59e0b" stroke-width="1.8" stroke-dasharray="5,4" marker-end="url(#arrowWarn)"/>
+
+  <!-- Row 3: Streamlit Frontend -->
+  <rect x="40" y="415" width="1020" height="75" rx="10" fill="#0c1d3b" stroke="#38bdf8" stroke-width="1.5"/>
+  <text x="550" y="443" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="15" font-weight="700" fill="#f8fafc">Streamlit 7-Page Enterprise Dashboard (app.py)</text>
+  <text x="550" y="468" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="12" fill="#38bdf8">Command Center  |  Workflow Monitor  |  Failure Investigation  |  Recovery Center  |  Failure Intelligence  |  Audit History  |  Evaluation Center</text>
+</svg>

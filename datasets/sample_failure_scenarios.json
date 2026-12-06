@@ -1,0 +1,58 @@
+[
+  {
+    "scenario": "api_timeout",
+    "error_code": "API_TIMEOUT",
+    "target_step": "verify_customer",
+    "error_message": "CRM verification API timed out after 5000ms",
+    "expected_category": "API_TIMEOUT",
+    "expected_final_status": "RECOVERED"
+  },
+  {
+    "scenario": "db_connection_failure",
+    "error_code": "DB_CONNECTION_ERROR",
+    "target_step": "reserve_inventory",
+    "error_message": "Database connection pool exhausted during reservation",
+    "expected_category": "DB_CONNECTION_FAILURE",
+    "expected_final_status": "RECOVERED"
+  },
+  {
+    "scenario": "network_failure",
+    "error_code": "NETWORK_ERROR",
+    "target_step": "generate_invoice",
+    "error_message": "Network connection reset by peer on billing gateway",
+    "expected_category": "NETWORK_FAILURE",
+    "expected_final_status": "RECOVERED"
+  },
+  {
+    "scenario": "inventory_shortage",
+    "error_code": "INVENTORY_SHORTAGE",
+    "target_step": "check_inventory",
+    "error_message": "Insufficient stock across warehouses",
+    "expected_category": "INVENTORY_SHORTAGE",
+    "expected_final_status": "AWAITING_HUMAN"
+  },
+  {
+    "scenario": "duplicate_payment_risk",
+    "error_code": "DUPLICATE_PAYMENT_RISK",
+    "target_step": "generate_invoice",
+    "error_message": "Duplicate payment risk detected for idempotency key",
+    "expected_category": "DUPLICATE_PAYMENT_RISK",
+    "expected_final_status": "AWAITING_HUMAN"
+  },
+  {
+    "scenario": "repeated_service_failures",
+    "error_code": "SERVICE_UNAVAILABLE",
+    "target_step": "reserve_inventory",
+    "error_message": "Upstream HTTP 503 Service Unavailable",
+    "expected_category": "TEMPORARY_SERVICE_FAILURE",
+    "expected_final_status": "MAX_RETRIES_REACHED"
+  },
+  {
+    "scenario": "recovery_verification_failure",
+    "error_code": "SERVICE_UNAVAILABLE",
+    "target_step": "reserve_inventory",
+    "error_message": "Tampered post-recovery business invariant check",
+    "expected_category": "TEMPORARY_SERVICE_FAILURE",
+    "expected_final_status": "RECOVERY_FAILED"
+  }
+]
